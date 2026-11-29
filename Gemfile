@@ -11,7 +11,7 @@ gem "mutex_m"
 gem "drb"
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem "rails", "~> 6.1.7"
+gem "rails", "~> 7.2.0"
 # Use postgresql as the database for Active Record
 gem "pg", ">= 0.18", "< 2.0"
 # Use Puma as the app server
@@ -39,7 +39,7 @@ gem "stripe"
 gem "pundit"
 gem "stripe_event"
 gem "rqrcode", "~> 2.0"
-gem "honeybadger", "~> 4.0"
+gem "honeybadger", "~> 5.0"
 gem 'invisible_captcha'
 
 # Use Redis adapter to run Action Cable in production
@@ -86,8 +86,6 @@ group :test do
   gem "factory_bot_rails", "~> 6.2"
   gem "rails-controller-testing", "~> 1.0.5"
   gem "rspec-rails", "~> 6.0"
-  # Rails 6.1's test runner is incompatible with minitest 6
-  gem "minitest", "~> 5.0"
   gem "shoulda", "~> 4.0"
   gem "shoulda-callback-matchers", "~> 1.1", ">= 1.1.3"
   gem "simplecov", require: false

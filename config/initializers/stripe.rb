@@ -8,5 +8,6 @@ Stripe.api_key = Rails.configuration.stripe[:secret_key]
 StripeEvent.signing_secret = Rails.configuration.stripe[:signing_secret]
 
 StripeEvent.configure do |events|
-  events.subscribe "checkout.session.completed", StripeCheckoutSessionService.new
+  # Look the service up per event: initializers can't reference autoloaded app classes
+  events.subscribe "checkout.session.completed", ->(event) { StripeCheckoutSessionService.new.call(event) }
 end
