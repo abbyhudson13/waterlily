@@ -18,6 +18,7 @@ class CategoriesController < ApplicationController
 
   def show
     @category = Category.find_by(name: params[:name]) || Category.find_by(id: params[:name])
+    raise ActiveRecord::RecordNotFound unless @category
   end
 
   private
