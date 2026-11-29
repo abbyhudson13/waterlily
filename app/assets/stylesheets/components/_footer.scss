@@ -67,6 +67,12 @@
 }
 
 
+.wl-footer-award img {
+  display: block;
+  transition: transform .3s ease;
+  &:hover { transform: scale(1.05); }
+}
+
 .wl-cookie-banner {
   position: fixed;
   left: 1rem;
