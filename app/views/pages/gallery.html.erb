@@ -1,0 +1,30 @@
+<section class="wl-page-head">
+  <div class="wl-container">
+    <span class="wl-eyebrow">Gallery</span>
+    <h1 class="wl-header">Inside Waterlily</h1>
+    <p class="wl-lead mb-0">Take a look around our salon on Timberhill.</p>
+  </div>
+</section>
+
+<div class="wl-container wl-gallery-page">
+  <% if @photos.any? %>
+    <div class="wl-gallery" data-gallery>
+      <% @photos.each_with_index do |photo, index| %>
+        <a href="<%= image_path("gallery/#{photo}") %>" class="wl-gallery-item" data-gallery-item="<%= index %>">
+          <%= image_tag "gallery/thumbs/#{photo}", alt: "Inside the Waterlily salon, photo #{index + 1}", loading: "lazy" %>
+        </a>
+      <% end %>
+    </div>
+
+    <div class="wl-lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="wl-lightbox-close" data-lightbox-close aria-label="Close"><i class="fas fa-times"></i></button>
+      <button type="button" class="wl-lightbox-nav wl-lightbox-prev" data-lightbox-prev aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+      <img class="wl-lightbox-image" data-lightbox-image alt="">
+      <button type="button" class="wl-lightbox-nav wl-lightbox-next" data-lightbox-next aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  <% else %>
+    <p class="text-center wl-lead">Photos coming soon.</p>
+  <% end %>
+
+  <%= render "shared/booking_link" %>
+</div>

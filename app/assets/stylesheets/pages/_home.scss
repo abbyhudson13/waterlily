@@ -30,6 +30,22 @@
   }
 }
 
+.wl-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.wl-hero-link {
+  color: $white;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  &:hover { color: $wl-sage-soft; }
+}
+
 .wl-hero-lead {
   font-size: 1.15rem;
   color: rgba($white, .88);
@@ -144,3 +160,4 @@
   color: $wl-sage-deep;
   i { font-size: .8rem; margin-left: .3rem; transition: transform .2s ease; }
 }
+

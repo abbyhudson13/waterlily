@@ -43,6 +43,9 @@
         <li class="nav-item <%= "active" if current_page?(offers_path) %>">
           <%= link_to "Special offers", offers_path, class: "nav-link" %>
         </li>
+        <li class="nav-item <%= "active" if current_page?(gallery_path) %>">
+          <%= link_to "Gallery", gallery_path, class: "nav-link" %>
+        </li>
         <li class="nav-item <%= "active" if current_page?(contacts_new_path) %>">
           <%= link_to "Contact", contacts_new_path, class: "nav-link" %>
         </li>
@@ -65,7 +68,10 @@
           </div>
         </li>
         <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
-          <%= link_to "Gift vouchers", new_voucher_path, class: "wl-btn" %>
+          <%= link_to "Gift vouchers", new_voucher_path, class: "wl-btn--outline" %>
+        </li>
+        <li class="nav-item ml-lg-2 mt-2 mt-lg-0">
+          <%= link_to_booking "Book online", class: "wl-btn" %>
         </li>
       </ul>
     </div>
