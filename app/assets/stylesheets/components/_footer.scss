@@ -65,3 +65,9 @@
   font-size: .85rem;
   color: rgba($white, .5);
 }
+
+.wl-footer-award img {
+  border-radius: 50%;
+  opacity: .95;
+  &:hover { opacity: 1; }
+}

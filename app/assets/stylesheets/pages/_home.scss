@@ -160,3 +160,19 @@
   color: $wl-sage-deep;
   i { font-size: .8rem; margin-left: .3rem; transition: transform .2s ease; }
 }
+
+// Fresha award badge in the About section
+.wl-award {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $wl-line;
+  color: $wl-muted;
+  font-size: .95rem;
+  img { flex-shrink: 0; border-radius: 50%; }
+  strong { display: block; color: $wl-ink; font-weight: 500; font-size: 1.05rem; }
+  &:hover { color: $wl-muted; text-decoration: none; img { transform: rotate(-4deg); } }
+  img { transition: transform .3s ease; }
+}
