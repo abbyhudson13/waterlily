@@ -37,3 +37,7 @@
 yarn-debug.log*
 .yarn-integrity
 .env*
+
+# esbuild output (built by yarn build / assets:precompile)
+/app/assets/builds/*
+!/app/assets/builds/.keep

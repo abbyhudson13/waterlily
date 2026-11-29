@@ -29,7 +29,9 @@
             <th>Price</th>
           </thead>
           <tbody>
-            <% @category.treatments.active.order(standard_price_cents: :asc).each do |treatment|%>
+            <%# Massage is grouped by subcategory (e.g. all Aromatherapy together); other categories are sorted by price %>
+            <% all_treatments_order = @category.name.casecmp?("massage") ? "subcategories.name ASC, treatments.standard_price_cents ASC" : { standard_price_cents: :asc } %>
+            <% @category.treatments.active.order(all_treatments_order).each do |treatment|%>
             <tr>
               <% if !treatment.description == nil? %>
               <td><%= treatment.title %>
@@ -135,5 +137,5 @@
       <%end%>
     </div>
   <% end %>
-  <%= render "./shared/booking_link" %>
+  <%= render "shared/booking_link" %>
 </div>
