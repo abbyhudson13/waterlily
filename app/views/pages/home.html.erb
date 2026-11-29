@@ -28,6 +28,10 @@
         </div>
         <ul class="suggestions"></ul>
       <% end %>
+      <div class="wl-hero-actions">
+        <%= link_to_booking class: "wl-btn wl-btn--light" do %><i class="far fa-calendar-check" aria-hidden="true"></i> Book online<% end %>
+        <%= link_to "Gift vouchers", new_voucher_path, class: "wl-hero-link" %>
+      </div>
     </div>
   </div>
 </section>
