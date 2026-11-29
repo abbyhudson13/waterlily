@@ -22,3 +22,15 @@
   color: $wl-muted;
   i { color: $wl-sage-deep; margin-right: .3rem; }
 }
+
+.wl-thank-you {
+  max-width: 560px;
+  margin: 0 auto;
+  .wl-btn { margin-top: .5rem; }
+}
+
+.wl-thank-you-icon {
+  font-size: 2.2rem;
+  color: $wl-sage-deep;
+  margin-bottom: 1rem;
+}

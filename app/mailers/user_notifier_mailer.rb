@@ -1,15 +1,13 @@
 class UserNotifierMailer < ApplicationMailer
   default from: "indulge@water-lily.co.uk"
 
-  def voucher_purchase_email(user, voucher)
-    @user = user
+  def voucher_purchase_email(voucher)
     @voucher = voucher
-    mail(to: @user.email,
-         subject: "Thank you for your gift voucher purchase!")
+    mail(to: @voucher.email,
+         subject: "Your Waterlily gift voucher")
   end
 
-  def notify_waterlily_email(user, voucher)
-    @user = user
+  def notify_waterlily_email(voucher)
     @voucher = voucher
     mail(to: "indulge@water-lily.co.uk",
          subject: "A gift voucher has been purchased!")
