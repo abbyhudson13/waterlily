@@ -82,7 +82,7 @@ Rails.application.configure do
   config.log_formatter = ::Logger::Formatter.new
 
   config.action_mailer.delivery_method = :smtp
-  config.action_mailer.default_url_options = {host: "https://waterlily-abbyhudson13.herokuapp.com/"}
+  config.action_mailer.default_url_options = {host: ENV.fetch("DOMAIN", "www.water-lily.co.uk"), protocol: "https"}
 
   # Use a different logger for distributed setups.
   # require 'syslog/logger'

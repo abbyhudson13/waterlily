@@ -34,13 +34,13 @@
 
   <body>
     <%= render 'shared/flashes' %>
-    <% unless controller_name == "vouchers" && action_name == "show" %>
+    <% unless controller_name == "vouchers" && %w[show view].include?(action_name) %>
       <%= render 'shared/navbar' %>
     <% end %>
     <main class="content">
       <%= yield %>
     </main>
-    <% unless controller_name == "vouchers" && action_name == "show" %>
+    <% unless controller_name == "vouchers" && %w[show view].include?(action_name) %>
       <%= render 'shared/footer' %>
     <% end %>
   </body>

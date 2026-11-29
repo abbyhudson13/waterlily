@@ -1,5 +1,6 @@
 class VouchersController < ApplicationController
-  before_action :authenticate_user!, except: [:new]
+  # Buying and viewing a voucher via its emailed link don't need an account
+  before_action :authenticate_user!, except: [:new, :create, :thank_you, :view]
   before_action :set_categories
   before_action :set_voucher, only: [:show, :edit, :update]
 
@@ -14,11 +15,12 @@ class VouchersController < ApplicationController
                                amount: price,
                                state: "pending",
                                user: current_user,
+                               email: current_user&.email,
                                message: message,
                                voucher_code: voucher_code,
                                expiry_date: Date.today + 6.months)
     authorize @voucher
-    session = Stripe::Checkout::Session.create(
+    checkout = Stripe::Checkout::Session.create({
       payment_method_types: ["card"],
       line_items: [{
         price_data: {
@@ -31,11 +33,38 @@ class VouchersController < ApplicationController
         quantity: 1,
       }],
       mode: 'payment',
-      success_url: vouchers_url,
-      cancel_url: vouchers_url
-    )
-    @voucher.update(checkout_session_id: session.id)
-    redirect_to new_voucher_payment_path(@voucher)
+      # Guests enter their email on Stripe's page; signed-in users have it prefilled
+      customer_email: current_user&.email,
+      metadata: {voucher_id: @voucher.id},
+      # Stripe fills in {CHECKOUT_SESSION_ID}; it must stay unescaped
+      success_url: "#{thank_you_vouchers_url}?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: new_voucher_url
+    }.compact)
+    @voucher.update(checkout_session_id: checkout.id)
+    redirect_to checkout.url, allow_other_host: true, status: :see_other
+  end
+
+  # Stripe redirects here after payment. The webhook may not have arrived yet,
+  # so confirm with Stripe directly; VoucherFulfilment makes this idempotent.
+  def thank_you
+    session_id = params[:session_id].to_s
+    @voucher = Voucher.find_by(checkout_session_id: session_id) if session_id.start_with?("cs_")
+    return redirect_to(new_voucher_path, alert: "We couldn't find that purchase.") if @voucher.nil?
+
+    authorize @voucher
+    unless @voucher.paid?
+      checkout = Stripe::Checkout::Session.retrieve(session_id)
+      VoucherFulfilment.call(@voucher, email: checkout.customer_details&.email) if checkout.payment_status == "paid"
+      @voucher.reload
+    end
+  end
+
+  # The emailed link downloads the voucher as a PDF
+  def view
+    @voucher = Voucher.find_by!(access_token: params[:token].to_s, state: "paid")
+    authorize @voucher
+    pdf = VoucherPdf.new(@voucher)
+    send_data pdf.render, filename: pdf.filename, type: "application/pdf", disposition: "inline"
   end
 
   def index

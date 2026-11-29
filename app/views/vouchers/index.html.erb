@@ -9,7 +9,7 @@
           <p><%= voucher.treatment.title%></p>
           <p>Purchased <%=voucher.created_at_formatted%></p>
         </div>
-        <%= link_to "View Voucher", voucher_path(voucher.id, format: :html), class: "waterlily-btn p-2 mr-3", target: :_blank %>
+        <%= link_to "Download Voucher", view_voucher_path(voucher.access_token), class: "waterlily-btn p-2 mr-3", target: :_blank %>
           <% if current_user.admin? %>
             <p> Code: <%= voucher.voucher_code%></p>
             <%if voucher.redeemed.nil? || !voucher.redeemed? %>

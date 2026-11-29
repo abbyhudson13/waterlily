@@ -10,8 +10,10 @@ Rails.application.routes.draw do
   end
   resources :contacts, only: [:new, :create]
   resources :vouchers, only: [:new, :show, :create, :index, :edit, :update] do
-    resources :payments, only: :new
+    get :thank_you, on: :collection
   end
+  # Secret link emailed to the buyer; works without an account
+  get "vouchers/view/:token", to: "vouchers#view", as: :view_voucher
   devise_for :users, controllers: {
     sessions: "users/sessions",
     registrations: "users/registrations"

@@ -4,13 +4,13 @@
     <table>
       <tr>
           <td style="padding:40px 30px 30px 30px;text-align:center;font-size:24px;font-weight:bold;">
-            <%= link_to "www.water-lily.co.uk" do %>
+            <%= link_to root_url do %>
               <%= cl_image_tag @voucher.treatment.subcategory.category.photo.key, style: "width:80%;max-width:500px;height:auto;border:none;text-decoration:none;color:#ffffff;" %>
             <% end %>
           </td>
       </tr>
     </table>
-    <p style="text-align:center">User: <%= @user.email %></p>
+    <p style="text-align:center">Bought by: <%= @voucher.email %><%= " (has an account)" if @voucher.user %></p>
     <p style="text-align:center"><%= @voucher.treatment_name %></p>
     <p style="text-align:center">Price: £<%= @voucher.amount_cents / 10000 %></p>
     <br>

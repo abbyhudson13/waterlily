@@ -23,7 +23,17 @@ class VoucherPolicy < ApplicationPolicy
   end
 
   def show?
-    @voucher.user == user || user.admin
+    user.present? && (@voucher.user == user || user.admin)
+  end
+
+  # The thank-you page is reached with the Stripe session id, and the view
+  # page with the voucher's secret token; both are checked in the controller
+  def thank_you?
+    true
+  end
+
+  def view?
+    true
   end
 
   class Scope < Scope
