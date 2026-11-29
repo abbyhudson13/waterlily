@@ -43,6 +43,9 @@
         <li class="nav-item <%= "active" if current_page?(offers_path) %>">
           <%= link_to "Special offers", offers_path, class: "nav-link" %>
         </li>
+        <li class="nav-item <%= "active" if current_page?(gallery_path) %>">
+          <%= link_to "Gallery", gallery_path, class: "nav-link" %>
+        </li>
         <li class="nav-item <%= "active" if current_page?(contacts_new_path) %>">
           <%= link_to "Contact", contacts_new_path, class: "nav-link" %>
         </li>

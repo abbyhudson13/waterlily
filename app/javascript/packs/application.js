@@ -3,8 +3,10 @@
 // and included in the layout with javascript_include_tag 'packs/application'.
 import 'bootstrap';
 import { initMapbox } from '../plugins/init_mapbox';
+import { initGalleryLightbox } from '../plugins/gallery_lightbox';
 
 
 document.addEventListener('turbolinks:load', () => {
   initMapbox();
+  initGalleryLightbox();
 })

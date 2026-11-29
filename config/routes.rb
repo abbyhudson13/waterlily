@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   get "contacts/new"
   get "offers", to: "pages#offers"
+  get "gallery", to: "pages#gallery"
   get "dashboard", to: "pages#dashboard"
   resources :categories, only: [:new, :create, :index, :edit, :update, :show], param: :name
   resources :subcategories, only: [:new, :create, :index, :edit, :update]

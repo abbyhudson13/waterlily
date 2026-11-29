@@ -12,6 +12,12 @@ class PagesController < ApplicationController
     @subcategories = Subcategory.pluck(:name).sort
   end
 
+  # Photos live in app/assets/images/gallery (full size) and gallery/thumbs,
+  # shown in filename order
+  def gallery
+    @photos = Dir[Rails.root.join("app/assets/images/gallery/*.jpg")].map { |path| File.basename(path) }.sort
+  end
+
   def dashboard
     @treatments = policy_scope(Treatment)
   end
