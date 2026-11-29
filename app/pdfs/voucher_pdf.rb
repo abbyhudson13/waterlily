@@ -1,14 +1,13 @@
 require "net/http"
 
-# Printable A4 gift voucher, styled to match the website
+# Printable A4 gift voucher, styled to match the website.
+# White page and no large colour fills, so it prints cleanly at home.
 class VoucherPdf
   include Prawn::View
 
   FONT_DIR = Rails.root.join("vendor/fonts/jost")
   LOGO = Rails.root.join("app/assets/images/waterlily-logo.png")
 
-  CREAM = "FAF8F3"
-  STONE = "F1EDE4"
   LINE = "E4DFD3"
   INK = "2E302A"
   MUTED = "6E7066"
@@ -30,7 +29,6 @@ class VoucherPdf
 
   def render
     setup_fonts
-    draw_background
     # Everything above the footer; render must stay on one page (see the spec)
     bounding_box([56, bounds.top - 40], width: bounds.width - 112, height: bounds.height - 40 - FOOTER_HEIGHT - 8) do
       draw_header
@@ -52,12 +50,6 @@ class VoucherPdf
       bold: FONT_DIR.join("Jost-500.ttf").to_s
     })
     font "Jost"
-    fill_color INK
-  end
-
-  def draw_background
-    fill_color CREAM
-    fill_rectangle [0, bounds.top], bounds.width, bounds.height
     fill_color INK
   end
 
@@ -133,8 +125,8 @@ class VoucherPdf
   end
 
   def draw_footer
-    fill_color STONE
-    fill_rectangle [0, FOOTER_HEIGHT], bounds.width, FOOTER_HEIGHT
+    stroke_color LINE
+    stroke_horizontal_line 56, bounds.width - 56, at: FOOTER_HEIGHT
     fill_color SAGE_DEEP
     text_box "Waterlily Tanning & Beauty", at: [0, 46], width: bounds.width, align: :center, size: 10, style: :bold
     fill_color MUTED
