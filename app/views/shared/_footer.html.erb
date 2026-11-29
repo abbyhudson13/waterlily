@@ -1,15 +1,40 @@
-<div class="footer d-flex align-items-center justify-content-center">
-  <div class="d-flex flex-column text-center">
-    <%= link_to "#", class: "footer-logo" do %>
-      <%= image_tag "https://res.cloudinary.com/dqlvehu5z/image/upload/v1586180073/waterlily/WATERLILY_logo_No_BG_OL_copy_uaqkxk.png" %>
-    <% end %>
-    <p class="mb-0">16 Timberhill</p>
-    <p class="mb-0">Norwich</p>
-    <p>NR1 3LB</p>
-    <div class="social-media">
-      <a href="https://www.facebook.com/WaterlilyTanningandBeauty/" target="_blank"><i class="fab fa-facebook"></i></a>
-      <a href="https://twitter.com/Waterlily_Salon" target="_blank"><i class="fab fa-twitter"></i></a>
-      <a href="https://www.instagram.com/waterlily_tanningandbeauty/?hl=en"target="_blank" ><i class="fab fa-instagram"></i></a>
+<footer class="wl-footer">
+  <div class="wl-container">
+    <div class="wl-footer-grid">
+      <div>
+        <%= link_to root_path, class: "wl-footer-logo" do %>
+          <%= image_tag "https://res.cloudinary.com/dqlvehu5z/image/upload/v1586180073/waterlily/WATERLILY_logo_No_BG_OL_copy_uaqkxk.png", alt: "Waterlily Tanning & Beauty" %>
+        <% end %>
+        <p class="wl-footer-tagline">Tanning and beauty in the heart of Norwich for over 25 years.</p>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <p>16 Timberhill<br>Norwich<br>NR1 3LB</p>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <p>
+          <%= link_to "(01603) 613 506", "tel:01603613506" %><br>
+          <%= mail_to "indulge@water-lily.co.uk" %>
+        </p>
+        <div class="wl-social">
+          <a href="https://www.facebook.com/WaterlilyTanningandBeauty/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/Waterlily_Salon" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/waterlily_tanningandbeauty/?hl=en" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p>
+          <%= link_to "All treatments", treatments_path %><br>
+          <%= link_to "Special offers", offers_path %><br>
+          <%= link_to "Gift vouchers", new_voucher_path %><br>
+          <%= link_to "Contact", contacts_new_path %>
+        </p>
+      </div>
+    </div>
+    <div class="wl-footer-bottom">
+      &copy; <%= Date.current.year %> Waterlily Tanning &amp; Beauty
     </div>
   </div>
-</div>
+</footer>

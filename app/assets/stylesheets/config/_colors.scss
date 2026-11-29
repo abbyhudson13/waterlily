@@ -1,15 +1,25 @@
-// Define variables for your color scheme
+// Waterlily palette: warm neutrals with the brand sage as the accent
+$wl-ink: #2E302A;          // body text
+$wl-muted: #6E7066;        // secondary text
+$wl-cream: #FAF8F3;        // page background
+$wl-stone: #F1EDE4;        // alternate section background
+$wl-line: #E4DFD3;         // hairline borders
+$wl-sage: #9EA970;         // brand sage (logo green)
+$wl-sage-deep: #5F6B3A;    // buttons and links; readable on white
+$wl-sage-darker: #4A5430;  // hover
+$wl-sage-soft: #EEF1E2;    // tints and highlights
+$wl-footer: #2F3328;
 
-// For example:
-$red: #FD1015;
-$blue: #167FFB;
-$yellow: #FFC65A;
-$orange: #E67E22;
-$green: #1EDD88;
-$gray: #0E0000;
-$light-gray: #F4F4F4;
+// Older names still used across the app, mapped to the new palette
+$red: #B5473A;
+$blue: $wl-sage-deep;
+$yellow: #E3B95B;
+$orange: #C9783B;
+$green: $wl-sage-deep;
+$gray: $wl-ink;
+$light-gray: $wl-stone;
 $white: #FFFFFF;
-$wl-grey: #343a40;
-$wl-darkgreen: #AFB889;
-$wl-lightgreen: #EDF6C5;
-$wl-khaki: #9ea970;
+$wl-grey: $wl-ink;
+$wl-darkgreen: $wl-sage;
+$wl-lightgreen: $wl-sage-soft;
+$wl-khaki: $wl-sage-deep;

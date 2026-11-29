@@ -1,76 +1,73 @@
-
-<nav class="navbar navbar-light bg-light">
-  <a class="navbar-brand navbar-expand" href="#">
-    <div class="com-links d-flex">
-        <li class="nav-item-com">
-          <%= link_to "tel:01603613506" do %>
-          <strong><i class="fas fa-phone"></i></strong> <span class="d-none d-md-inline">(01603) 613 506</span>
-          <% end %>
-        </li>
-        <li class="nav-item-com">
-          <%= mail_to "indulge@water-lily.co.uk" do %>
-          <strong><i class="far fa-envelope"></i></strong> <span class="d-none d-md-inline">indulge@water-lily.co.uk</span>
-          <% end %>
-        </li>
+<div class="wl-topbar">
+  <div class="wl-container d-flex justify-content-center justify-content-md-between align-items-center">
+    <span class="d-none d-md-inline">16 Timberhill, Norwich NR1 3LB</span>
+    <div class="d-flex">
+      <%= link_to "tel:01603613506", class: "wl-topbar-link" do %>
+        <i class="fas fa-phone"></i> (01603) 613 506
+      <% end %>
+      <%= mail_to "indulge@water-lily.co.uk", class: "wl-topbar-link" do %>
+        <i class="far fa-envelope"></i> <span class="d-none d-sm-inline">indulge@water-lily.co.uk</span><span class="d-sm-none">Email us</span>
+      <% end %>
     </div>
-  </a>
-</nav>
-
-<div class="navbar navbar-expand-md navbar-dark bg-dark navbar-lewagon">
-  <%= link_to root_path, class: "navbar-brand" do %>
-    <%= image_tag "https://res.cloudinary.com/dqlvehu5z/image/upload/v1586180073/waterlily/WATERLILY_logo_No_BG_OL_copy_uaqkxk.png" %>
-  <% end %>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item active">
-        <%= link_to "HOME", root_path, class: "nav-link" %>
-      </li>
-      <li class="nav-item">
-        <%= link_to "SPECIAL OFFERS", offers_path , class: "nav-link" %>
-      </li>
-      <li class="nav-item dropdown">
-        <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          TREATMENTS
-        </a>
-        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-          <%= link_to "All Treatments", treatments_path , class: "dropdown-item" %>
-          <% @categories.each do |category| %>
-            <% unless category.name == "vouchers" %>
-              <%= link_to category.public_name, category_path(category.name), class: "dropdown-item" %>
-            <% end %>
-          <% end %>
-        </div>
-      </li>
-      <li class="nav-item mb-2">
-        <%= link_to "PURCHASE GIFT VOUCHER", new_voucher_path , class: "nav-link btn waterlily-btn" %>
-      </li>
-      <li class="nav-item">
-        <%= link_to "CONTACT US", contacts_new_path, class: "nav-link btn waterlily-secondary-btn" %>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          <i class="fas fa-user"></i>
-        </a>
-        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown2">
-          <% if current_user.nil? %>
-            <%= link_to "Log in", user_session_path, class: "dropdown-item" %>
-          <% else %>
-            <% if current_user.admin? %>
-              <%= link_to "Gift Vouchers", vouchers_path , class: "dropdown-item" %>
-              <%= link_to "Dashboard", dashboard_path , class: "dropdown-item" %>
-            <% else %>
-              <%= link_to "My Gift Vouchers", vouchers_path , class: "dropdown-item" %>
-            <% end%>
-              <%= link_to "Log out", destroy_user_session_path, method: :delete, class: "dropdown-item" %>
-          <%end%>
-        </div>
-      </li>
-    </ul>
   </div>
 </div>
+
+<nav class="navbar navbar-expand-lg navbar-light wl-navbar">
+  <div class="wl-container d-flex align-items-center justify-content-between flex-wrap">
+    <%= link_to root_path, class: "navbar-brand wl-brand" do %>
+      <%= image_tag "https://res.cloudinary.com/dqlvehu5z/image/upload/v1586180073/waterlily/WATERLILY_logo_No_BG_OL_copy_uaqkxk.png", alt: "Waterlily Tanning & Beauty" %>
+    <% end %>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item <%= "active" if current_page?(root_path) %>">
+          <%= link_to "Home", root_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Treatments
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+            <%= link_to "All treatments", treatments_path, class: "dropdown-item" %>
+            <div class="dropdown-divider"></div>
+            <% @categories.each do |category| %>
+              <% unless category.name == "vouchers" %>
+                <%= link_to category.public_name, category_path(category.name), class: "dropdown-item" %>
+              <% end %>
+            <% end %>
+          </div>
+        </li>
+        <li class="nav-item <%= "active" if current_page?(offers_path) %>">
+          <%= link_to "Special offers", offers_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item <%= "active" if current_page?(contacts_new_path) %>">
+          <%= link_to "Contact", contacts_new_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Account">
+            <i class="far fa-user"></i><span class="d-lg-none ml-2">Account</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown2">
+            <% if current_user.nil? %>
+              <%= link_to "Log in", user_session_path, class: "dropdown-item" %>
+            <% else %>
+              <% if current_user.admin? %>
+                <%= link_to "Gift vouchers", vouchers_path, class: "dropdown-item" %>
+                <%= link_to "Dashboard", dashboard_path, class: "dropdown-item" %>
+              <% else %>
+                <%= link_to "My gift vouchers", vouchers_path, class: "dropdown-item" %>
+              <% end %>
+              <%= link_to "Log out", destroy_user_session_path, method: :delete, class: "dropdown-item" %>
+            <% end %>
+          </div>
+        </li>
+        <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
+          <%= link_to "Gift vouchers", new_voucher_path, class: "wl-btn" %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

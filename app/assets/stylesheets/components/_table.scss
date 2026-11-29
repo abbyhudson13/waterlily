@@ -1,31 +1,71 @@
+// Treatment price lists (category pages, all treatments, admin dashboard)
 .wl-table {
   width: 100%;
-  margin-top: 25px;
-  border: 1px solid #CDCDCD;
-  thead {
-  background-color: $wl-khaki;
-  color: white;
+  margin-top: 0;
+  background: $white;
+  border-radius: $border-radius-lg;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba($wl-ink, .04), 0 6px 20px rgba($wl-ink, .05);
+
+  thead th {
+    background: $white;
+    color: $wl-muted;
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    border-top: 0;
+    border-bottom: 1px solid $wl-line;
+    padding: 1rem 1.25rem;
   }
-  th {
-    font-weight: normal;
-    padding: 10px;
-  }
+
   td {
-    padding: 15px;
-    background-color: white;
+    padding: 1rem 1.25rem;
+    background-color: $white;
+    border-top: 1px solid $wl-line;
+    vertical-align: middle;
   }
+
+  tbody tr:first-child td { border-top: 0; }
+  tbody tr:hover td { background-color: lighten($wl-sage-soft, 3%); }
+
+  // Duration and price columns
+  td:nth-child(2), th:nth-child(2) { color: $wl-muted; white-space: nowrap; }
+  td:nth-child(3) { font-weight: 500; white-space: nowrap; }
+  td del, td strike { color: $wl-muted; font-weight: 400; margin-right: .35rem; }
+
   .time-td {
     width: 150px;
+  }
+
+  @media (max-width: 575px) {
+    font-size: .92rem;
+    thead th, td { padding: .8rem .7rem; }
+    td:nth-child(2), th:nth-child(2) { white-space: normal; }
+    .time-td { width: 5.5rem; }
   }
 }
 
 .fa-info-circle {
-  color: $wl-khaki;
-  &:hover{
-    opacity: 60%;
-  }
+  color: $wl-sage;
+  margin-left: .25rem;
+  &:hover { color: $wl-sage-deep; }
 }
 
 #dttb {
   table-layout: fixed;
 }
+
+.modal-content {
+  border: 0;
+  border-radius: $border-radius-lg;
+}
+
+.modal-header {
+  border-bottom-color: $wl-line;
+  .modal-title { font-size: 1.3rem; font-weight: 500; }
+}
+
+.modal-footer { border-top-color: $wl-line; }

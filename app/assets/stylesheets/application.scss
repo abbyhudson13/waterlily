@@ -10,7 +10,6 @@
 // Your CSS partials
 @import "components/index";
 @import "pages/index";
-@import "pages/home";
 @import "contacts/new";
 @import "payments/new";
 @import "vouchers/new";
@@ -23,7 +22,8 @@
 html, body {
   min-height: 100vh;
   width: 100%;
-  overflow-x: hidden;
+  // clip (not hidden) so the sticky header still works
+  overflow-x: clip;
 }
 
 body {
@@ -34,16 +34,15 @@ body {
 .content {
   flex: 1 0 auto;
   min-height: 100%;
-  background-color: white;
 }
 
 @import "datatables";
 
 a.page-link {
   text-decoration: none;
-  color: $wl-grey;
+  color: $wl-ink;
   &:hover{
     text-decoration: none;
-    color: $wl-darkgreen;
+    color: $wl-sage-deep;
   }
 }

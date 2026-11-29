@@ -1,99 +1,146 @@
-
-#banner {
-  background-image: url("https://res.cloudinary.com/dqlvehu5z/image/upload/v1586253885/waterlily/zoltan-tasi-vHnVtLK8rCc-unsplash_z8gkta.jpg");
+// Hero
+.wl-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(460px, 72vh, 680px);
+  padding: 4rem 0;
+  background-image:
+    linear-gradient(270deg, rgba(24, 28, 20, .75) 0%, rgba(24, 28, 20, .5) 45%, rgba(24, 28, 20, .1) 100%),
+    url("https://res.cloudinary.com/dqlvehu5z/image/upload/v1586253885/waterlily/zoltan-tasi-vHnVtLK8rCc-unsplash_z8gkta.jpg");
   background-size: cover;
   background-position: center;
-  height: 500px;
-    h1, h4 {
-      color: white;
-      margin-left: 20px;
-    }
+  color: $white;
+
+  h1 { color: $white; margin-bottom: 1rem; }
+  .wl-eyebrow { color: $wl-sage-soft; }
 }
 
-.homepage-header{
-    margin-right: 6%;
+.wl-hero-content {
+  max-width: 540px;
+  margin-left: auto;
+  @media (max-width: 767px) { margin-left: 0; }
 }
 
-.section-title {
-  padding-top: 40px;
-  color: $wl-grey;
-}
-
-hr{
-  width: 30%;
-}
-
-.home-categories h2{
-  color: #343a40;
-}
-
-.about-us{
-  background-color: #E4EBC8;
-  text-align: center;
-  color: #343a40;
-  padding-bottom: 40px;
-}
-
-#shop-photo {
-  width: 40%;
-}
-
-.booking-link{
-  border: 1px solid #CDCDCD !important;
-}
-
-.about-text, .booking-link, .gift-voucher-text{
-  background-color: white;
-  border-radius: 5px;
-  p{
-    margin: 0px;
-    padding: 15px;
+@media (max-width: 767px) {
+  .wl-hero {
+    background-image:
+      linear-gradient(0deg, rgba(24, 28, 20, .7), rgba(24, 28, 20, .55)),
+      url("https://res.cloudinary.com/dqlvehu5z/image/upload/v1586253885/waterlily/zoltan-tasi-vHnVtLK8rCc-unsplash_z8gkta.jpg");
   }
 }
 
-.gift-voucher-text{
-  padding: 10px;
-  margin-top:20px;
+.wl-hero-lead {
+  font-size: 1.15rem;
+  color: rgba($white, .88);
+  margin-bottom: 2rem;
 }
 
-.homepage-photo {
-  margin-bottom: 30px;
-  margin-top: 20px;
-  width: 70%;
+// Search pill with the button inside
+.search-form-all {
+  position: relative;
 }
 
-.about-text {
-  padding: 10px;
+.wl-search {
+  display: flex;
+  align-items: center;
+  background: $white;
+  border-radius: 999px;
+  padding: .35rem .35rem .35rem 1.2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+
+  i { color: $wl-muted; margin-right: .6rem; }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: $wl-ink;
+    font-size: 1rem;
+    padding: .55rem 0;
+    &:focus { outline: none; box-shadow: none; }
+  }
+
+  .wl-btn { flex-shrink: 0; }
 }
 
-.home-card-container{
-  max-width: 1500px;
-  align-self: center;
-  padding: 20px;
-}
-
-.suggestions{
+.suggestions {
   list-style: none;
   position: absolute;
-  z-index: 1;
+  z-index: 5;
+  top: calc(100% + .5rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  background: $white;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+  overflow: hidden;
+  &:empty { display: none; }
 }
 
-.search-complete{
-  background-color: white;
-  width: 301px;
-  margin-left: -20px;
-  width: 300px;
-  margin-left: -26px;
-  padding: 5px;
+.search-complete {
   a {
+    display: block;
+    padding: .7rem 1.2rem;
+    color: $wl-ink;
     text-decoration: none;
-    color: $wl-grey;
   }
-  &:hover{
-    background-color: $wl-lightgreen;
+  &:hover { background-color: $wl-sage-soft; }
+}
+
+// Service cards
+.wl-category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  > * { flex: 0 1 calc((100% - 4.5rem) / 4); min-width: 240px; }
+  @media (max-width: 575px) { > * { flex-basis: 100%; } }
+}
+
+.wl-category-card {
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  color: $wl-ink;
+  box-shadow: 0 1px 2px rgba($wl-ink, .04), 0 6px 20px rgba($wl-ink, .05);
+  transition: transform .3s ease, box-shadow .3s ease;
+
+  &:hover {
+    color: $wl-ink;
+    text-decoration: none;
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgba($wl-ink, .05), 0 16px 40px rgba($wl-ink, .1);
+    img { transform: scale(1.04); }
+    .wl-category-cta i { transform: translateX(4px); }
   }
 }
 
-#search-data{
-  display: flex;
+.wl-category-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: $wl-stone;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+}
+
+.wl-category-body {
+  padding: 1.1rem 1.3rem 1.3rem;
+  h3 { margin-bottom: .35rem; }
+}
+
+.wl-category-cta {
+  font-size: .9rem;
+  font-weight: 500;
+  color: $wl-sage-deep;
+  i { font-size: .8rem; margin-left: .3rem; transition: transform .2s ease; }
 }

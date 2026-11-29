@@ -1,42 +1,82 @@
-.waterlily-btn {
-  background: #AFB889;
-  border-radius: 5px;
-  color: white!important;
-  &:hover{
-    background: #9ea970;
+// Primary: filled deep sage
+.waterlily-btn, .wl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: $wl-sage-deep;
+  border: 1px solid $wl-sage-deep;
+  border-radius: 999px;
+  color: $white !important;
+  font-weight: 500;
+  padding: .7rem 1.5rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+  &:hover, &:focus {
+    background: $wl-sage-darker;
+    border-color: $wl-sage-darker;
+    color: $white;
+    text-decoration: none;
+  }
+  &:active { transform: translateY(1px); }
+}
+
+// Secondary: outlined
+.waterlily-secondary-btn, .wl-link-btn, .wl-btn--outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid $wl-sage-deep;
+  background: transparent;
+  color: $wl-sage-deep !important;
+  font-weight: 500;
+  padding: .7rem 1.5rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+  &:hover, &:focus {
+    background: $wl-sage-deep;
+    color: $white !important;
+    text-decoration: none;
   }
 }
 
-.waterlily-secondary-btn {
-  border-radius: 5px;
-  border: 2px solid #EDF6C5;
-  color: #AFB889;
-  &:hover{
-    color: white;
-    border: 2px solid white;
+// Light variant for use over photos
+.wl-btn--light {
+  background: $white;
+  border-color: $white;
+  color: $wl-ink !important;
+  &:hover, &:focus {
+    background: $wl-sage-soft;
+    border-color: $wl-sage-soft;
+    color: $wl-ink !important;
   }
 }
 
+// Category filter chips
 .waterlily-pill-btn {
-  background: $wl-grey;
-  border-radius: 5px;
-  color: white!important;
-  &:hover{
-    background: #4b555e;
+  border-radius: 999px;
+  border: 1px solid $wl-line;
+  background: $white;
+  color: $wl-ink !important;
+  font-weight: 500;
+  padding: .5rem 1.1rem;
+  transition: background-color .2s ease, border-color .2s ease;
+  &:hover {
+    border-color: $wl-sage;
+    background: $wl-sage-soft;
   }
+}
+
+.nav-pills .nav-link.waterlily-pill-btn.active,
+.nav-pills .show > .nav-link.waterlily-pill-btn {
+  background-color: $wl-sage-deep;
+  border-color: $wl-sage-deep;
+  color: $white !important;
 }
 
 #search-btn {
-  margin-left: 15px;
-}
-
-.wl-link-btn {
-  border-radius: 5px;
-  border: 2px solid $wl-khaki;
-  color: $wl-khaki;
-  background-color: white;
-  &:hover{
-    border: 2px solid #727a50;
-    color: #727a50;
-  }
+  margin-left: 0;
 }

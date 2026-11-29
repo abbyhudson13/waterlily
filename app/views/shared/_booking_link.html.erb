@@ -1,7 +1,10 @@
-<div class="booking-link text-center mt-5 mb-5">
-  <p>Would you like to book?</p>
-  <div class="d-flex flex-column mr-5 ml-5">
-    <%= link_to "Contact Us", contacts_new_path , class: "btn waterlily-btn mb-3" %>
-    <%= link_to "Buy Voucher", new_voucher_path , class: "btn waterlily-btn mb-3" %>
+<div class="booking-link wl-cta">
+  <div>
+    <h3>Would you like to book?</h3>
+    <p>Call us on <%= link_to "(01603) 613 506", "tel:01603613506" %>, send us a message, or treat someone with a gift voucher.</p>
+  </div>
+  <div class="wl-cta-actions">
+    <%= link_to "Contact us", contacts_new_path, class: "wl-btn" %>
+    <%= link_to "Buy a voucher", new_voucher_path, class: "wl-btn--outline" %>
   </div>
 </div>
