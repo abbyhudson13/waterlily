@@ -16,6 +16,7 @@ RSpec.describe "Gift voucher checkout", type: :request do
 
   before do
     Cloudinary.config(cloud_name: "test")
+    allow_any_instance_of(VoucherPdf).to receive(:category_photo).and_return(nil)
     ActionMailer::Base.deliveries.clear
     allow(Stripe::Checkout::Session).to receive(:create).and_return(stripe_session)
   end
@@ -70,7 +71,10 @@ RSpec.describe "Gift voucher checkout", type: :request do
       expect(voucher).to have_attributes(state: "paid", email: "buyer@example.com")
       expect(response.body).to include(view_voucher_path(voucher.access_token))
       expect(ActionMailer::Base.deliveries.map(&:to)).to contain_exactly(["buyer@example.com"], ["indulge@water-lily.co.uk"])
-      expect(ActionMailer::Base.deliveries.first.body.decoded).to include("http://localhost:3000/vouchers/view/#{voucher.access_token}")
+      customer_email = ActionMailer::Base.deliveries.first
+      expect(customer_email.html_part.body.decoded).to include("http://localhost:3000/vouchers/view/#{voucher.access_token}")
+      expect(customer_email.attachments.map(&:filename)).to eq(["waterlily-gift-voucher-#{voucher.voucher_code}.pdf"])
+      expect(customer_email.attachments.first.body.decoded).to start_with("%PDF")
     end
 
     it "waits for confirmation if Stripe hasn't marked it paid yet" do
@@ -113,13 +117,15 @@ RSpec.describe "Gift voucher checkout", type: :request do
       get thank_you_vouchers_path(session_id: "cs_test_123")
     end
 
-    it "shows a paid voucher without logging in" do
+    it "downloads a paid voucher as a PDF without logging in" do
       voucher = Voucher.last
 
       get view_voucher_path(voucher.access_token)
 
       expect(response).to be_successful
-      expect(response.body).to include(voucher.voucher_code)
+      expect(response.media_type).to eq("application/pdf")
+      expect(response.headers["Content-Disposition"]).to include("waterlily-gift-voucher-#{voucher.voucher_code}.pdf")
+      expect(response.body).to start_with("%PDF")
     end
 
     it "rejects a wrong token" do

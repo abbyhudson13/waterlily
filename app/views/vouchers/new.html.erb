@@ -11,7 +11,7 @@
     <%= cl_image_tag("https://res.cloudinary.com/dqlvehu5z/image/upload/v1629275177/waterlily/joanna-kosinska-LbMy35NyCNg-unsplash_p6gdjz.jpg", alt: "A wrapped gift", class: "d-none d-lg-block") %>
     <div class="wl-panel new-voucher">
       <h2 class="h3">Choose your voucher</h2>
-      <p class="voucher-info">No account needed. After paying, your voucher is emailed to you with a link to view, print or forward it.</p>
+      <p class="voucher-info">No account needed. After paying, your voucher is emailed to you as a PDF, ready to print or forward.</p>
       <%= simple_form_for [@voucher], html: { class: "wl_form" } do |f| %>
         <%= f.input :treatment_id,
           collection: Treatment.active.all %>

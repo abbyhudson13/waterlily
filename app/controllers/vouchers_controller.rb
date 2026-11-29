@@ -59,12 +59,12 @@ class VouchersController < ApplicationController
     end
   end
 
+  # The emailed link downloads the voucher as a PDF
   def view
     @voucher = Voucher.find_by!(access_token: params[:token].to_s, state: "paid")
     authorize @voucher
-    @subcategory_name = @voucher.treatment.subcategory.name
-    generate_qr_code
-    render :show
+    pdf = VoucherPdf.new(@voucher)
+    send_data pdf.render, filename: pdf.filename, type: "application/pdf", disposition: "inline"
   end
 
   def index

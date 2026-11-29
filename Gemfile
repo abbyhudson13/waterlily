@@ -35,6 +35,7 @@ gem "stripe"
 gem "pundit"
 gem "stripe_event"
 gem "rqrcode", "~> 2.0"
+gem "prawn", "~> 2.5"
 gem "honeybadger", "~> 5.0"
 gem 'invisible_captcha'
 

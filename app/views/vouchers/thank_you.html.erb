@@ -12,10 +12,10 @@
       <i class="far fa-envelope-open wl-thank-you-icon" aria-hidden="true"></i>
       <h2 class="h3">Your voucher is on its way</h2>
       <p class="voucher-info">
-        We've emailed it to <strong><%= @voucher.email %></strong>.
-        You can also view, print or save it now.
+        We've emailed it to <strong><%= @voucher.email %></strong> as a PDF.
+        You can also download it now.
       </p>
-      <%= link_to "View your voucher", view_voucher_path(@voucher.access_token), class: "wl-btn", target: "_blank", rel: "noopener" %>
+      <%= link_to view_voucher_path(@voucher.access_token), class: "wl-btn", target: "_blank", rel: "noopener" do %><i class="far fa-file-pdf" aria-hidden="true"></i> Download your voucher<% end %>
       <p class="wl-voucher-note">Can't see the email? Check your spam folder, or call us on <%= link_to "(01603) 613 506", "tel:01603613506" %>.</p>
     <% else %>
       <i class="far fa-clock wl-thank-you-icon" aria-hidden="true"></i>

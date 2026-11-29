@@ -33,6 +33,8 @@ Rails.application.configure do
 
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false
+  # Save emails to tmp/mails instead of sending them, so local testing never emails real people
+  config.action_mailer.delivery_method = :file
 
   config.action_mailer.perform_caching = false
 

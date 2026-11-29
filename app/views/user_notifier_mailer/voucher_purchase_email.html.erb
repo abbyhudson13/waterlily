@@ -13,10 +13,10 @@
     </table>
     <p style="text-align:center"><%= @voucher.treatment_name %></p>
     <p style="text-align:center">Price: £<%= @voucher.amount_cents / 10000 %></p>
-    <p>Use the button below to view your voucher. You can print it, save it, or forward this email to the lucky recipient.</p>
+    <p>Your voucher is attached to this email as a PDF, ready to print or forward to the lucky recipient. You can also download it again any time using the button below.</p>
     <br>
     <div style="text-align:center">
-      <span style="text-align:center;background: #AFB889;padding:8px;border-radius: 5px;"><%= link_to "View Voucher", view_voucher_url(@voucher.access_token), style: "color: white!important;text-decoration:none;" %></span>
+      <span style="text-align:center;background: #AFB889;padding:8px;border-radius: 5px;"><%= link_to "Download Voucher (PDF)", view_voucher_url(@voucher.access_token), style: "color: white!important;text-decoration:none;" %></span>
     </div>
     <br>
     <p style="text-align:center;"></p>
