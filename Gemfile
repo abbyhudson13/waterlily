@@ -5,10 +5,6 @@ ruby "3.3.14"
 gem "jquery-turbolinks"
 gem "jquery-datatables"
 gem "money-rails"
-# No longer default gems from Ruby 3.4; Rails 6.1 still needs them
-gem "bigdecimal"
-gem "mutex_m"
-gem "drb"
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem "rails", "~> 7.2.0"
