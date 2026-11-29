@@ -76,7 +76,7 @@ class VoucherPdf
     photo = category_photo
     return unless photo
 
-    image photo, fit: [bounds.width, 170], position: :center
+    image photo, fit: [bounds.width, 190], position: :center
     move_down 18
   rescue Prawn::Errors::UnsupportedImageType
     nil
@@ -172,12 +172,13 @@ class VoucherPdf
     StringIO.new(png.to_s)
   end
 
-  # The category photo lives on Cloudinary; the voucher still renders without it
+  # The category photo lives on Cloudinary; the voucher still renders without it.
+  # Fetched uncropped (c_limit) so nothing is cut off; Prawn scales it to fit.
   def category_photo
     key = @voucher.treatment.subcategory&.category&.photo&.key
     return if key.blank?
 
-    url = Cloudinary::Utils.cloudinary_url(key, width: 1000, height: 560, crop: :fill, format: "jpg", secure: true)
+    url = Cloudinary::Utils.cloudinary_url(key, width: 1200, crop: :limit, format: "jpg", secure: true)
     response = Net::HTTP.get_response(URI(url))
     StringIO.new(response.body) if response.is_a?(Net::HTTPSuccess)
   rescue StandardError => e
