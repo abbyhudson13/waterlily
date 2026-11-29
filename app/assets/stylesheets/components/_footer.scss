@@ -66,3 +66,33 @@
   color: rgba($white, .5);
 }
 
+
+.wl-footer-award img {
+  display: block;
+  transition: transform .3s ease;
+  &:hover { transform: scale(1.05); }
+}
+
+.wl-cookie-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1500;
+  max-width: 560px;
+  margin-left: auto;
+  padding: 1.25rem 1.4rem;
+  background: $white;
+  color: $wl-ink;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 12px 40px rgba($wl-ink, .18);
+  font-size: .95rem;
+  &[hidden] { display: none; }
+  p { margin-bottom: 1rem; }
+}
+
+.wl-cookie-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .6rem;
+}

@@ -161,3 +161,19 @@
   i { font-size: .8rem; margin-left: .3rem; transition: transform .2s ease; }
 }
 
+// Fresha award badge in the About section
+.wl-award {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $wl-line;
+  color: $wl-muted;
+  font-size: .95rem;
+  img { display: block; flex-shrink: 0; transition: transform .3s ease; }
+  a:hover img { transform: rotate(-4deg) scale(1.03); }
+  strong { display: block; color: $wl-ink; font-weight: 500; font-size: 1.05rem; }
+  span { display: block; }
+  div > a { font-weight: 500; }
+}

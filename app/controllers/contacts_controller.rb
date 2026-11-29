@@ -15,6 +15,7 @@ class ContactsController < ApplicationController
     if @contact.deliver
       flash.now[:error] = nil
       UserNotifierMailer.auto_reply_email(@contact.name, @contact.email).deliver
+      flash[:analytics_event] = {"name" => "contact_form"}
       redirect_to root_path, notice: "Message sent successfully"
     else
       render :new

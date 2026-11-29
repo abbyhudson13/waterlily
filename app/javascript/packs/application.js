@@ -4,9 +4,11 @@
 import 'bootstrap';
 import { initMapbox } from '../plugins/init_mapbox';
 import { initGalleryLightbox } from '../plugins/gallery_lightbox';
+import { initAnalytics } from '../plugins/analytics';
 
 
 document.addEventListener('turbolinks:load', () => {
   initMapbox();
   initGalleryLightbox();
+  initAnalytics();
 })
