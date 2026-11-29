@@ -18,6 +18,9 @@ class PagesController < ApplicationController
     @photos = Dir[Rails.root.join("app/assets/images/gallery/*.jpg")].map { |path| File.basename(path) }.sort
   end
 
+  def privacy
+  end
+
   def dashboard
     @treatments = policy_scope(Treatment)
   end

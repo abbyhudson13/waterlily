@@ -1,6 +1,38 @@
-// Import Google fonts
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap');
+// Jost, served from this site (vendor/fonts/jost, OFL licence) rather than
+// Google Fonts, so visitors' browsers don't contact Google before consent
 
-// Jost throughout: headings use lighter weights, body regular
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: font-url("jost/Jost-300.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: font-url("jost/Jost-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: font-url("jost/Jost-500.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: font-url("jost/Jost-600.ttf") format("truetype");
+}
+
+// Define fonts for body and headers
 $body-font: "Jost", "Helvetica Neue", Arial, sans-serif;
 $headers-font: "Jost", "Helvetica Neue", Arial, sans-serif;
