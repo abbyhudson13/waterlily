@@ -77,6 +77,21 @@ RSpec.describe "Gift voucher checkout", type: :request do
       expect(customer_email.attachments.first.body.decoded).to start_with("%PDF")
     end
 
+    it "records a GA4 purchase with the voucher value when analytics is on" do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("GOOGLE_TAG_ID").and_return("G-TEST123")
+      stripe_says_paid
+      voucher = Voucher.last
+
+      get thank_you_vouchers_path(session_id: "cs_test_123")
+
+      json = CGI.unescapeHTML(response.body[/id="wl-analytics-events" hidden data-events="([^"]*)"/, 1])
+      expect(JSON.parse(json)).to contain_exactly(hash_including(
+        "id" => "purchase-#{voucher.id}", "name" => "purchase", "transaction_id" => voucher.id.to_s,
+        "value" => 42.0, "currency" => "GBP"
+      ))
+    end
+
     it "waits for confirmation if Stripe hasn't marked it paid yet" do
       allow(Stripe::Checkout::Session).to receive(:retrieve)
         .and_return(double(payment_status: "unpaid", customer_details: nil))

@@ -22,6 +22,9 @@
     <meta name="twitter:creator" content="<%= DEFAULT_META["twitter_account"] %>">
     <meta name="twitter:image:src" content="<%= meta_image %>">
     <link rel="icon" type="image/png" href="https://res.cloudinary.com/dqlvehu5z/image/upload/v1589727004/apple-icon_iuqcb3.png" />
+    <% if analytics_enabled? %>
+      <script>window.wlAnalytics = <%= raw json_escape(analytics_config.to_json) %>;</script>
+    <% end %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -42,6 +45,12 @@
     </main>
     <% unless controller_name == "vouchers" && %w[show view].include?(action_name) %>
       <%= render 'shared/footer' %>
+    <% end %>
+    <% if analytics_enabled? %>
+      <%= render 'shared/cookie_banner' %>
+      <% if (events = analytics_events).any? %>
+        <div id="wl-analytics-events" hidden data-events="<%= events.to_json %>"></div>
+      <% end %>
     <% end %>
   </body>
 </html>

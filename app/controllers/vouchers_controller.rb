@@ -57,6 +57,7 @@ class VouchersController < ApplicationController
       VoucherFulfilment.call(@voucher, email: checkout.customer_details&.email) if checkout.payment_status == "paid"
       @voucher.reload
     end
+    @analytics_events = [purchase_event] if @voucher.paid?
   end
 
   # The emailed link downloads the voucher as a PDF
@@ -123,6 +124,20 @@ class VouchersController < ApplicationController
   def voucher_code
     letters = (0..9).to_a + ("a".."z").to_a + ("A".."Z").to_a
     Date.today.strftime("%Y%m") + letters.sample(8).join
+  end
+
+  # GA4 "purchase" event. The fixed id and transaction_id stop it counting
+  # twice if the thank-you page is reloaded.
+  def purchase_event
+    {
+      "id" => "purchase-#{@voucher.id}",
+      "name" => "purchase",
+      "transaction_id" => @voucher.id.to_s,
+      # Voucher amounts have always been stored x100 (see the voucher emails)
+      "value" => (@voucher.amount_cents / 10000.0).round(2),
+      "currency" => "GBP",
+      "items" => [{"item_name" => @voucher.treatment_name, "item_category" => "Gift voucher"}]
+    }
   end
 
   def generate_qr_code

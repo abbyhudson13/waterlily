@@ -37,6 +37,9 @@
     </div>
     <div class="wl-footer-bottom">
       &copy; <%= Date.current.year %> Waterlily Tanning &amp; Beauty
+      <% if analytics_enabled? %>
+        &middot; <a href="#" data-cookie-settings>Cookie settings</a>
+      <% end %>
     </div>
   </div>
 </footer>
