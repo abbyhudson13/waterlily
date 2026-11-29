@@ -73,6 +73,12 @@ a {
     object-fit: cover;
     border-radius: $border-radius-lg;
   }
+  // Portrait photos (e.g. the shop front) keep their shape instead of a landscape crop
+  img.wl-split-portrait {
+    aspect-ratio: 4 / 5;
+    max-width: 480px;
+    justify-self: center;
+  }
 }
 
 .wl-panel {
