@@ -8,6 +8,7 @@ gem "money-rails"
 # No longer default gems from Ruby 3.4; Rails 6.1 still needs them
 gem "bigdecimal"
 gem "mutex_m"
+gem "drb"
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem "rails", "~> 6.1.7"
@@ -17,8 +18,8 @@ gem "pg", ">= 0.18", "< 2.0"
 gem "puma", "~> 6.4"
 # Use SCSS for stylesheraets
 gem "sass-rails", "~> 6.0"
-# Use Uglifier as compressor for JavaScript assets
-gem "uglifier", ">= 1.3.0"
+# Use Terser as compressor for JavaScript assets (Uglifier can't parse modern JS)
+gem "terser"
 # See https://github.com/rails/execjs#readme for more supported runtimes
 # gem 'mini_racer', platforms: :ruby
 gem "devise"
@@ -28,9 +29,9 @@ gem "coffee-rails", "~> 4.2"
 gem "turbolinks", "~> 5"
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem "jbuilder", "~> 2.11"
-gem "webpacker", "~> 3.0"
+gem "jsbundling-rails", "~> 1.3"
 gem "dotenv-rails", groups: [:development, :test]
-gem "cloudinary", "~> 1.12.0"
+gem "cloudinary", "~> 1.29"
 gem "active_storage_validations"
 gem "simple_form"
 gem "mail_form"
