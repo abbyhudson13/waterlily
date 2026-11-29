@@ -1,51 +1,42 @@
-
-.opening-times{
-  background-color: white;
+.wl-contact {
+  padding-top: clamp(2rem, 5vw, 3rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
 }
 
-#bulletin{
-  background-color: #FFFFE0;
-  text-align: center;
-  margin-bottom: 0;
-  padding-top: 10px;
+.wl-contact-grid {
+  display: grid;
+  gap: 1.5rem;
+  @media (min-width: 992px) { grid-template-columns: 1.2fr 1fr; }
 }
 
-#opening-header{
+.contact-info {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: $wl-khaki;
-  color: white;
-  margin-top: 20px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
-  height: 56px;
+  flex-direction: column;
+  gap: 1.5rem;
 }
-.opening-times{
-  text-align: center;
-  border-radius: 5px;
-  color: $wl-grey;
-  h5{
-    font-weight: bold;
+
+.wl-hours {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 1rem 0 1.25rem;
+  dt, dd {
+    padding: .6rem 0;
+    border-bottom: 1px solid $wl-line;
+    margin: 0;
   }
+  dt { font-weight: 500; }
+  dd { text-align: right; color: $wl-muted; }
 }
 
-.opening-time-content{
-  border: 1px solid #CDCDCD !important;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
-  padding: 10px;
-  margin-bottom: 10px;
+.wl-address {
+  color: $wl-muted;
+  i { color: $wl-sage-deep; margin-right: .4rem; }
 }
 
-#contact-page-content{
-  margin-bottom: 10px;
-  margin-right: 15px;
-  margin-left: 15px;
-}
-
-.test
-{
-width: auto;
-height: auto;
+.wl-map {
+  width: 100%;
+  height: 320px;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  background: $wl-stone;
 }

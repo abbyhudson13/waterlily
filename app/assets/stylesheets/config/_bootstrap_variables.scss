@@ -1,25 +1,39 @@
 // This is where you override default Bootstrap variables
-// 1. All Bootstrap variables are here => https://github.com/twbs/bootstrap/blob/master/scss/_variables.scss
-// 2. These variables are defined with default value (see https://robots.thoughtbot.com/sass-default)
-// 3. You can override them below!
+// All Bootstrap variables are here => https://github.com/twbs/bootstrap/blob/v4-dev/scss/_variables.scss
 
 // General style
 $font-family-sans-serif:  $body-font;
 $headings-font-family:    $headers-font;
-$body-bg:                 $white;
-$font-size-base: 1rem;
+$headings-font-weight:    400;
+$headings-line-height:    1.2;
+$body-bg:                 $wl-cream;
+$font-size-base:          1rem;
+$line-height-base:        1.65;
 
 // Colors
-$body-color: $gray;
-$primary:    $blue;
-$success:    $green;
-$info:       $yellow;
+$body-color: $wl-ink;
+$primary:    $wl-sage-deep;
+$secondary:  $wl-muted;
+$success:    $wl-sage-deep;
+$info:       $wl-sage;
 $danger:     $red;
 $warning:    $orange;
+$link-color: $wl-sage-deep;
+$link-hover-color: $wl-sage-darker;
+$border-color: $wl-line;
 
-// Buttons & inputs' radius
-$border-radius:    2px;
-$border-radius-lg: 2px;
-$border-radius-sm: 2px;
-
-// Override other variables below!
+// Buttons, inputs and cards
+$border-radius:    10px;
+$border-radius-lg: 16px;
+$border-radius-sm: 8px;
+$btn-padding-y:    .65rem;
+$btn-padding-x:    1.4rem;
+$input-padding-y:  .65rem;
+$input-padding-x:  .9rem;
+$input-border-color: $wl-line;
+$input-focus-border-color: $wl-sage;
+$input-focus-box-shadow: 0 0 0 .2rem rgba($wl-sage, .25);
+$dropdown-border-color: $wl-line;
+$dropdown-link-active-bg: $wl-sage-soft;
+$dropdown-link-active-color: $wl-ink;
+$table-border-color: $wl-line;

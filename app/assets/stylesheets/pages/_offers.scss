@@ -1,8 +1,87 @@
-#booking-offers {
-  margin: 50px;
+.wl-offer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  > * { flex: 0 1 calc((100% - 3rem) / 3); min-width: 260px; }
+  @media (max-width: 575px) { > * { flex-basis: 100%; } }
 }
 
-#offers-title {
-  margin-top: 20px;
-  margin-bottom: 30px;
+.wl-offer-card {
+  background: $wl-cream;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.wl-offer-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.wl-offer-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: $white;
+  color: $wl-sage-deep;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+}
+
+.wl-offer-body {
+  padding: 1.2rem 1.3rem 1.4rem;
+  h3 { margin-bottom: .25rem; }
+}
+
+.wl-offer-meta {
+  color: $wl-muted;
+  font-size: .9rem;
+  margin-bottom: .75rem;
+}
+
+.wl-offer-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  del { color: $wl-muted; }
+}
+
+.wl-price-now {
+  font-family: $headers-font;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: $wl-ink;
+}
+
+// "Would you like to book?" call to action
+.wl-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: $wl-sage-soft;
+  border-radius: $border-radius-lg;
+  h3 { margin-bottom: .35rem; }
+  p { margin: 0; color: $wl-muted; max-width: 520px; }
+}
+
+.wl-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
 }

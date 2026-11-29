@@ -1,26 +1,36 @@
-<div class="special-offers-home d-flex flex-column align-items-center mt-20">
-  <h2 class="section-title">Special Offers</h2>
-  <div class="row justify-content-around">
-    <% @special_offers.sample(6).each do |offer|%>
-    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 m-2">
-      <div class="offer-card">
-        <div class="d-flex card-content flex-column text-center align-items-center justify-content-center">
-          <%= cl_image_tag offer.subcategory.category.photo.key, width: 300, height: 200, :effect=>"brightness:-15", class: "offer-image"%>
-          <h4 class="offer-title"><%= offer.title %></h4 class="offer-title">
-            <% if (((offer.standard_price - offer.offer_price) / offer.standard_price) * 100)  %1 == 0 %>
-            <h4><%= (((offer.standard_price - offer.offer_price) / offer.standard_price) * 100 ).to_i %>% Off</h4>
-            <% else %>
-            <h4>Save £<%= offer.standard_price - offer.offer_price%></h4>
-            <% end %>
-            <div class="d-flex justify-content-center">
-              <p><del>£<%= offer.standard_price%></del></p>
-              <h5 class="ml-1">£<%= offer.offer_price%></h5>
-            </div>
+<section class="wl-section wl-section--white special-offers-home">
+  <div class="wl-container">
+    <div class="wl-section-head">
+      <span class="wl-eyebrow">Special offers</span>
+      <h2>This season's offers</h2>
+      <p>Limited-time prices on some of our favourite treatments.</p>
+    </div>
+    <div class="wl-offer-grid">
+      <% @special_offers.sample(6).each do |offer| %>
+        <% saving = offer.standard_price - offer.offer_price %>
+        <% percent = (saving / offer.standard_price) * 100 %>
+        <article class="wl-offer-card">
+          <div class="wl-offer-media">
+            <%= cl_image_tag offer.subcategory.category.photo.key, width: 600, height: 400, crop: :fill, alt: "", loading: "lazy" %>
+            <span class="wl-offer-badge">
+              <% if percent % 1 == 0 %>
+                <%= percent.to_i %>% off
+              <% else %>
+                Save £<%= saving %>
+              <% end %>
+            </span>
           </div>
-        </div>
-      </div>
+          <div class="wl-offer-body">
+            <h3><%= offer.title %></h3>
+            <p class="wl-offer-meta"><%= offer.time %> minutes</p>
+            <p class="wl-offer-price">
+              <span class="wl-price-now">£<%= offer.offer_price %></span>
+              <del>£<%= offer.standard_price %></del>
+            </p>
+          </div>
+        </article>
       <% end %>
     </div>
     <%= render "shared/booking_link" %>
   </div>
-</div>
+</section>
