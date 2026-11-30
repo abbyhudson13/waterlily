@@ -1,7 +1,8 @@
 class PagesController < ApplicationController
   before_action :set_categories, :set_offers
+  before_action :authenticate_user!, only: :dashboard
   def set_categories
-    @categories = Category.where.not(name: "vouchers")
+    @categories = Category.with_active_treatments.where.not(name: "vouchers")
   end
 
   def set_offers
@@ -9,7 +10,7 @@ class PagesController < ApplicationController
   end
 
   def home
-    @subcategories = Subcategory.pluck(:name).sort
+    @subcategories = Subcategory.with_active_treatments.pluck(:name).sort
   end
 
   # Photos live in app/assets/images/gallery (full size) and gallery/thumbs,

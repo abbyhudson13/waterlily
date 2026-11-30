@@ -1,4 +1,5 @@
 class TreatmentsController < ApplicationController
+  before_action :authenticate_user!, except: :index
   before_action :set_treatment, only: [:edit, :update, :destroy, :deactivate, :activate]
   before_action :set_categories
   def index
@@ -23,12 +24,12 @@ class TreatmentsController < ApplicationController
 
   def create
     @treatment = Treatment.new(treatment_params)
+    authorize @treatment
     if @treatment.save!
       redirect_to dashboard_path
     else
       render :new
     end
-    authorize @treatment
   end
 
   def edit
@@ -53,19 +54,18 @@ class TreatmentsController < ApplicationController
     else
       render :edit
     end
-    authorize @treatment
   end
 
   def destroy
     @treatment.destroy
     redirect_to dashboard_path
-    authorize @treatment
   end
 
   private
 
   def set_treatment
     @treatment = Treatment.find(params[:id])
+    authorize @treatment
   end
 
   def treatment_params
