@@ -17,7 +17,7 @@ class CategoriesController < ApplicationController
   end
 
   def show
-    @category = Category.find_by(name: params[:name]) || Category.find_by(id: params[:name])
+    @category = Category.with_active_treatments.find_by(name: params[:name]) || Category.with_active_treatments.find_by(id: params[:name])
     raise ActiveRecord::RecordNotFound unless @category
   end
 
