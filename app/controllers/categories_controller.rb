@@ -1,11 +1,14 @@
 class CategoriesController < ApplicationController
+  before_action :authenticate_user!, only: [:new, :create]
   before_action :set_categories
   def new
     @category = Category.new
+    authorize @category
   end
 
   def create
     @category = Category.new(category_params)
+    authorize @category
     if @category.save!
       redirect_to root_path
     else

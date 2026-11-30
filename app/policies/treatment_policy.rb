@@ -22,6 +22,14 @@ class TreatmentPolicy < ApplicationPolicy
     user.admin
   end
 
+  def deactivate?
+    user.admin
+  end
+
+  def activate?
+    user.admin
+  end
+
   class Scope < Scope
     def resolve
       scope.all
